@@ -1,368 +1,514 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>In Dev Lab 0</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <title>In Dev Lab 0</title>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <style>
-    body {
-      font-family: sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      background: #121212;
-      color: #fff;
-    }
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #121212;
+            color: #fff;
+        }
 
-    .card {
-      text-align: center;
-      padding: 2rem;
-      background: #1e1e1e;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-      max-width: 340px;
-      width: 90%;
-    }
+        .card {
+            text-align: center;
+            padding: 2rem;
+            background: #1e1e1e;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            max-width: 340px;
+            width: 90%;
+        }
 
-    .input-group {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 80%;
-      margin: 0 auto 12px auto;
-    }
+        .input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80%;
+            margin: 0 auto 12px auto;
+        }
 
-    input {
-      padding: 10px 40px 10px 10px;
-      font-size: 16px;
-      border-radius: 6px;
-      border: 1px solid #444;
-      background: #2d2d2d;
-      color: #fff;
-      width: 100%;
-      text-align: center;
-      box-sizing: border-box;
-    }
+        input {
+            padding: 10px 40px 10px 10px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #2d2d2d;
+            color: #fff;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
 
-    .toggle-btn {
-      position: absolute;
-      right: 8px;
-      background: none;
-      border: none;
-      color: #888;
-      cursor: pointer;
-      font-size: 18px;
-      padding: 4px 8px;
-    }
+        .toggle-btn {
+            position: absolute;
+            right: 8px;
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 4px 8px;
+        }
 
-    .toggle-btn:hover {
-      color: #fff;
-      background: none;
-    }
+        .toggle-btn:hover {
+            color: #fff;
+            background: none;
+        }
 
-    button#btn-enter {
-      padding: 10px 20px;
-      font-size: 16px;
-      border-radius: 6px;
-      border: none;
-      background: #007acc;
-      color: #fff;
-      cursor: pointer;
-    }
+        button#btn-enter {
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: none;
+            background: #007acc;
+            color: #fff;
+            cursor: pointer;
+        }
 
-    button#btn-enter:hover {
-      background: #005999;
-    }
+        button#btn-enter:hover {
+            background: #005999;
+        }
 
-    .hidden {
-      display: none;
-    }
+        .hidden {
+            display: none;
+        }
 
-    #qr-container {
-      margin-top: 15px;
-      display: inline-block;
-      background: #fff;
-      padding: 12px;
-      border-radius: 8px;
-    }
+        #qr-container {
+            margin-top: 15px;
+            display: inline-block;
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+        }
 
-    a {
-      color: #4daafc;
-      word-break: break-all;
-      text-decoration: none;
-      display: inline-block;
-      margin-top: 15px;
-      font-size: 14px;
-      font-weight: bold;
-    }
+        a {
+            color: #4daafc;
+            word-break: break-all;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
 
-    a:hover {
-      text-decoration: underline;
-    }
+        a:hover {
+            text-decoration: underline;
+        }
 
-    .error {
-      color: #ff6b6b;
-      font-size: 13px;
-      margin-top: 8px;
-      word-break: break-all;
-    }
+        .error {
+            color: #ff6b6b;
+            font-size: 13px;
+            margin-top: 8px;
+            word-break: break-all;
+        }
 
-    .status-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
 
-    .status-standby {
-      background: #6c757d;
-      color: #fff;
-    }
+        .status-standby {
+            background: #6c757d;
+            color: #fff;
+        }
 
-    .status-online {
-      background: #28a745;
-      color: #fff;
-    }
+        .status-online {
+            background: #28a745;
+            color: #fff;
+        }
 
-    .status-offline {
-      background: #dc3545;
-      color: #fff;
-    }
+        .status-offline {
+            background: #dc3545;
+            color: #fff;
+        }
 
-    .timestamp {
-      font-size: 11px;
-      color: #888;
-      margin-top: 4px;
-    }
-  </style>
+        .timestamp {
+            font-size: 11px;
+            color: #888;
+            margin-top: 4px;
+        }
+    </style>
 </head>
 
 <body>
-  <div class="card">
-    <h2>In Dev Lab 0</h2>
-    <div id="status-container">
-      <span id="status-badge" class="status-badge status-standby">● STANDBY</span>
-      <div id="update-time" class="timestamp">更新日時を取得中...</div>
+    <div class="card">
+        <h2>In Dev Lab 0</h2>
+        <div id="status-container">
+            <span id="status-badge" class="status-badge status-standby">● STANDBY</span>
+            <div id="update-time" class="timestamp">更新日時を取得中...</div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #333; margin: 15px 0;">
+
+        <div id="login-form">
+            <p>Passcode</p>
+            <div class="input-group">
+                <input type="password" id="pass-input" placeholder="****">
+                <button type="button" id="btn-toggle-pass" class="toggle-btn" onclick="togglePassword()">👁️</button>
+            </div>
+            <button id="btn-enter" onclick="checkPass()">Enter</button>
+            <p id="error-msg" class="error hidden"></p>
+        </div>
+
+        <div id="content" class="hidden">
+            <p>Access Link</p>
+
+            <div id="qr-container"></div><br>
+            <a id="access-link" href="#" target="_blank" rel="noopener"></a>
+        </div>
     </div>
 
-    <hr style="border: 0; border-top: 1px solid #333; margin: 15px 0;">
+    <script>
+        const APP_VERSION = "v3.4.0 AES-GCM";
+        console.log("System Version:", APP_VERSION);
 
-    <div id="login-form">
-      <p>Passcode</p>
-      <div class="input-group">
-        <input type="password" id="pass-input" placeholder="****">
-        <button type="button" id="btn-toggle-pass" class="toggle-btn" onclick="togglePassword()">👁️</button>
-      </div>
-      <button id="btn-enter" onclick="checkPass()">Enter</button>
-      <p id="error-msg" class="error hidden"></p>
-    </div>
+        const ENC_GIST_URL = "3b367aa4dcfdbc60f53595f586ec4386fb958afad9cb9ccc4a5dacdf59bf0a67a817143a2261dfffe7b1b859b3cd9fb9663adf147594e0344271511e8a41bc42699ea36bf85de669b70acc414984c30fa140e0d3bb1b3bc928f2a2507a869028f59c8280fbdd0dd1d3304238b2753fd490";
+        const LAST_BUILD_TIME = "2026/12/03 10:56:13";
 
-    <div id="content" class="hidden">
-      <p>Access Link</p>
+        const NONCE_HEX_LEN = 24; // 12 bytes
+        const TAG_HEX_LEN = 32;   // 16 bytes
+        const NONCE_BYTE_LEN = 12;
+        const TAG_BYTE_LEN = 16;
 
-      <div id="qr-container"></div><br>
-      <a id="access-link" href="#" target="_blank" rel="noopener"></a>
-    </div>
-  </div>
+        let activePasscode = "";
+        let activeBaseUrl = "";
 
-  <script>
-    const APP_VERSION = "v3.3.0 Security Refactored";
-    console.log("System Version:", APP_VERSION);
+        window.addEventListener('DOMContentLoaded', () => {
+            const timeElem = document.getElementById('update-time');
+            if (LAST_BUILD_TIME && LAST_BUILD_TIME !== "----/--/-- --:--:--") {
+                timeElem.innerText = "更新: " + LAST_BUILD_TIME + " (JST)";
+            } else {
+                timeElem.innerText = "更新日時: 不明";
+            }
+        });
 
-    const ENC_GIST_URL = "a94c1901dc126e10a0a9b4128bed81b2f9765b0b5b4a7af4b3417e0032772a665e95b510ae9cc273f07192b46339e1cda8522e82d0ea3c0b4ff13c893e02dc72f6e1f0ef7d5e2a617d04220b02edc2bd346ab24431b6bee5fdb3deaff8f2c2cc9ea8f9e43d59aa2b76aec52f56b84656";
-    const LAST_BUILD_TIME = "2026/11/17 16:59:11";
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const timeElem = document.getElementById('update-time');
-      if (LAST_BUILD_TIME && LAST_BUILD_TIME !== "----/--/-- --:--:--") {
-        timeElem.innerText = "更新: " + LAST_BUILD_TIME + " (JST)";
-      } else {
-        timeElem.innerText = "更新日時: 不明";
-      }
-    });
-
-    function togglePassword() {
-      const passInput = document.getElementById('pass-input');
-      const toggleBtn = document.getElementById('btn-toggle-pass');
-      if (passInput.type === 'password') {
-        passInput.type = 'text';
-        toggleBtn.innerText = '🙈';
-      } else {
-        passInput.type = 'password';
-        toggleBtn.innerText = '👁️';
-      }
-    }
-
-    function setStatus(statusType, labelText) {
-      const badge = document.getElementById('status-badge');
-      badge.innerText = labelText;
-      badge.className = "status-badge status-" + statusType;
-    }
-
-    function hexToBytes(hex) {
-      if (!hex || hex.length % 2 !== 0) {
-        throw new Error("Invalid Hex String");
-      }
-      const bytes = new Uint8Array(hex.length / 2);
-      for (let i = 0; i < bytes.length; i++) {
-        bytes[i] = parseInt(hex.substr(i * 2, 2), 16);
-      }
-      return bytes;
-    }
-
-    async function decryptData(encHex, ivBytes, pass) {
-      const passBuffer = new TextEncoder().encode(pass);
-      const keyHash = await crypto.subtle.digest('SHA-256', passBuffer);
-      const cryptoKey = await crypto.subtle.importKey(
-        'raw', keyHash, { name: 'AES-CBC' }, false, ['decrypt']
-      );
-
-      const cipherBytes = hexToBytes(encHex);
-      const decryptedBuffer = await crypto.subtle.decrypt(
-        { name: 'AES-CBC', iv: ivBytes },
-        cryptoKey,
-        cipherBytes
-      );
-
-      return new TextDecoder().decode(decryptedBuffer);
-    }
-
-    async function checkPass() {
-      const btn = document.getElementById('btn-enter');
-      const pass = document.getElementById('pass-input').value.trim();
-      const errorMsg = document.getElementById('error-msg');
-
-      if (!pass) return;
-      btn.disabled = true;
-      errorMsg.classList.add('hidden');
-
-      const genericError = "パスコードが正しくないか、サーバーが起動していません。";
-
-      try {
-        if (!ENC_GIST_URL || ENC_GIST_URL.length <= 32) {
-          throw new Error(genericError);
+        function togglePassword() {
+            const passInput = document.getElementById('pass-input');
+            const toggleBtn = document.getElementById('btn-toggle-pass');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                toggleBtn.innerText = '🙈';
+            } else {
+                passInput.type = 'password';
+                toggleBtn.innerText = '👁️';
+            }
         }
 
-        const gistIvHex = ENC_GIST_URL.substring(0, 32);
-        const gistEncHex = ENC_GIST_URL.substring(32);
-        const gistIvBytes = hexToBytes(gistIvHex);
-
-        let gistUrl = "";
-        try {
-          gistUrl = await decryptData(gistEncHex, gistIvBytes, pass);
-        } catch {
-          throw new Error(genericError);
+        function setStatus(statusType, labelText) {
+            const badge = document.getElementById('status-badge');
+            badge.innerText = labelText;
+            badge.className = "status-badge status-" + statusType;
         }
 
-        let res;
-        try {
-          res = await fetch(gistUrl + "?_=" + Date.now());
-          if (!res.ok) throw new Error(genericError);
-        } catch {
-          throw new Error(genericError);
+        function hexToBytes(hex, expectedByteLen = null) {
+            if (typeof hex !== 'string' || hex.length === 0 || hex.length % 2 !== 0) {
+                throw new Error("INVALID_HEX_LENGTH");
+            }
+            if (!/^[0-9a-fA-F]+$/.test(hex)) {
+                throw new Error("INVALID_HEX_CHAR");
+            }
+            const byteLen = hex.length / 2;
+            if (expectedByteLen !== null && byteLen !== expectedByteLen) {
+                throw new Error("INVALID_HEX_BYTE_LENGTH");
+            }
+            const bytes = new Uint8Array(byteLen);
+            for (let i = 0; i < byteLen; i++) {
+                bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+            }
+            return bytes;
         }
 
-        const { ENC_DATA, ENC_IV, updatedAt } = await res.json();
-
-        if (updatedAt) {
-          document.getElementById('update-time').innerText = "更新: " + updatedAt + " (JST)";
+        async function deriveAesGcmKey(pass) {
+            const passBuffer = new TextEncoder().encode(pass);
+            const keyHash = await crypto.subtle.digest('SHA-256', passBuffer);
+            return crypto.subtle.importKey(
+                'raw',
+                keyHash,
+                { name: 'AES-GCM' },
+                false,
+                ['decrypt']
+            );
         }
 
-        let realUrl = "";
-        try {
-          realUrl = await decryptData(ENC_DATA, hexToBytes(ENC_IV), pass);
-        } catch {
-          throw new Error(genericError);
+        async function decryptAesGcm(cipherHex, nonceHex, tagHex, cryptoKey) {
+            const nonceBytes = hexToBytes(nonceHex, NONCE_BYTE_LEN);
+            const tagBytes = hexToBytes(tagHex, TAG_BYTE_LEN);
+            const cipherBytes = hexToBytes(cipherHex, null);
+
+            const combined = new Uint8Array(cipherBytes.length + tagBytes.length);
+            combined.set(cipherBytes, 0);
+            combined.set(tagBytes, cipherBytes.length);
+
+            const decryptedBuffer = await crypto.subtle.decrypt(
+                {
+                    name: 'AES-GCM',
+                    iv: nonceBytes,
+                    tagLength: 128
+                },
+                cryptoKey,
+                combined
+            );
+
+            return new TextDecoder().decode(decryptedBuffer);
         }
 
-        const imgTester = new Image();
-        let isHandled = false;
+        function parsePackedGistHex(packedHex) {
+            if (typeof packedHex !== 'string') {
+                throw new Error("INVALID_PACKED_FORMAT");
+            }
+            const trimmed = packedHex.trim();
+            if (trimmed.length <= NONCE_HEX_LEN + TAG_HEX_LEN || trimmed.length % 2 !== 0) {
+                throw new Error("INVALID_PACKED_LENGTH");
+            }
+            if (!/^[0-9a-fA-F]+$/.test(trimmed)) {
+                throw new Error("INVALID_PACKED_HEX");
+            }
 
-        const timer = setTimeout(() => {
-          if (!isHandled) {
-            isHandled = true;
-            btn.disabled = false;
-            setStatus("offline", "● OFFLINE");
-            errorMsg.innerText = "エラー: サーバーが応答しません";
-            errorMsg.classList.remove('hidden');
-          }
-        }, 3000);
+            const nonceHex = trimmed.slice(0, NONCE_HEX_LEN);
+            const tagHex = trimmed.slice(trimmed.length - TAG_HEX_LEN);
+            const cipherHex = trimmed.slice(NONCE_HEX_LEN, trimmed.length - TAG_HEX_LEN);
 
-        imgTester.onload = () => {
-          if (isHandled) return;
-          isHandled = true;
-          clearTimeout(timer);
-          btn.disabled = false;
+            return { nonceHex, cipherHex, tagHex };
+        }
 
-          setStatus("online", "● ONLINE");
-          document.getElementById('login-form').classList.add('hidden');
+        function isValidHttpsUrl(urlStr) {
+            try {
+                const parsed = new URL(urlStr);
+                return parsed.protocol === 'https:';
+            } catch {
+                return false;
+            }
+        }
 
-          // ローカルでQRコードを生成描画
-          const qrContainer = document.getElementById('qr-container');
-          qrContainer.innerHTML = "";
-          new QRCode(qrContainer, {
-            text: realUrl,
-            width: 200,
-            height: 200
-          });
+        async function createHandoffToken(pass) {
+            const ts = Math.floor(Date.now() / 1000);
+            const nonceBytes = new Uint8Array(16);
+            crypto.getRandomValues(nonceBytes);
+            const nonce = Array.from(nonceBytes, b => b.toString(16).padStart(2, '0')).join('');
 
-          const linkElem = document.getElementById('access-link');
-          linkElem.href = realUrl;
-          linkElem.innerText = realUrl;
-          document.getElementById('content').classList.remove('hidden');
-        };
+            const enc = new TextEncoder();
+            const key = await crypto.subtle.importKey(
+                'raw',
+                enc.encode(pass),
+                { name: 'HMAC', hash: 'SHA-256' },
+                false,
+                ['sign']
+            );
+            const sigBuffer = await crypto.subtle.sign('HMAC', key, enc.encode(`${ts}:${nonce}`));
+            const sig = Array.from(new Uint8Array(sigBuffer), b => b.toString(16).padStart(2, '0')).join('');
 
-        imgTester.onerror = () => {
-          if (isHandled) return;
-          isHandled = true;
-          clearTimeout(timer);
-          btn.disabled = false;
+            return { ts, nonce, sig };
+        }
 
-          setStatus("offline", "● OFFLINE");
-          errorMsg.innerText = "エラー: サーバーにアクセスできませんでした";
-          errorMsg.classList.remove('hidden');
-        };
+        async function buildConsumeUrl(baseUrl, pass) {
+            const { ts, nonce, sig } = await createHandoffToken(pass);
+            const encodedToken = encodeURIComponent(`${ts}.${nonce}.${sig}`);
+            return `${baseUrl}/auth/consume?token=${encodedToken}`;
+        }
 
-        imgTester.src = realUrl + "/static/favicon.ico?_=" + Date.now();
+        function renderAccessTarget(consumeUrl) {
+            const qrContainer = document.getElementById('qr-container');
+            qrContainer.innerHTML = "";
+            new QRCode(qrContainer, {
+                text: consumeUrl,
+                width: 200,
+                height: 200
+            });
 
-      } catch (e) {
-        btn.disabled = false;
-        errorMsg.innerText = e.message || genericError;
-        errorMsg.classList.remove('hidden');
-      }
-    }
-  </script>
+            const linkElem = document.getElementById('access-link');
+            linkElem.href = consumeUrl;
+            linkElem.innerText = consumeUrl;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const linkElem = document.getElementById('access-link');
+            if (!linkElem) return;
+
+            linkElem.addEventListener('click', async (event) => {
+                if (!activeBaseUrl || !activePasscode) return;
+                event.preventDefault();
+                try {
+                    const freshUrl = await buildConsumeUrl(activeBaseUrl, activePasscode);
+                    linkElem.href = freshUrl;
+                    window.open(freshUrl, '_blank', 'noopener');
+                } catch (err) {
+                    const errorMsg = document.getElementById('error-msg');
+                    if (errorMsg) {
+                        errorMsg.innerText = err.message || "アクセスURLの生成に失敗しました";
+                        errorMsg.classList.remove('hidden');
+                    }
+                }
+            });
+        });
+
+        async function checkPass() {
+            const btn = document.getElementById('btn-enter');
+            const passInput = document.getElementById('pass-input');
+            const pass = passInput.value.trim();
+            const errorMsg = document.getElementById('error-msg');
+
+            if (!pass) return;
+            btn.disabled = true;
+            errorMsg.classList.add('hidden');
+
+            const authFailedMsg = "パスワードが違うか、データが破損・改ざんされています。";
+
+            try {
+                let cryptoKey;
+                try {
+                    cryptoKey = await deriveAesGcmKey(pass);
+                } catch {
+                    throw new Error(authFailedMsg);
+                }
+
+                // 1. ENC_GIST_URL の復号（認証成功前は外部通信しない）
+                let gistUrl = "";
+                try {
+                    const packed = parsePackedGistHex(ENC_GIST_URL);
+                    gistUrl = await decryptAesGcm(packed.cipherHex, packed.nonceHex, packed.tagHex, cryptoKey);
+                } catch (err) {
+                    if (err.message && err.message.startsWith("INVALID_")) {
+                        throw new Error("埋め込みデータの形式が不正です。");
+                    }
+                    throw new Error(authFailedMsg);
+                }
+
+                if (!isValidHttpsUrl(gistUrl)) {
+                    throw new Error("復号されたGist URLが不正です。");
+                }
+
+                // 2. Gist JSON の取得
+                let res;
+                try {
+                    res = await fetch(gistUrl + "?_=" + Date.now(), { cache: "no-store" });
+                } catch {
+                    throw new Error("ネットワークエラー: Gistを取得できませんでした。");
+                }
+
+                if (!res.ok) {
+                    throw new Error("ネットワークエラー: Gistの応答が異常です (HTTP " + res.status + ")。");
+                }
+
+                // 3. JSON パースとバージョン/フィールド検証
+                let gistJson;
+                try {
+                    gistJson = await res.json();
+                } catch {
+                    throw new Error("GistデータのJSON形式が不正です。");
+                }
+
+                if (!gistJson || typeof gistJson !== 'object') {
+                    throw new Error("GistデータのJSON形式が不正です。");
+                }
+
+                if (gistJson.ENC_VERSION !== 2) {
+                    throw new Error("未対応の暗号化バージョンです（ENC_VERSION: " + String(gistJson.ENC_VERSION ?? "不明") + "）。");
+                }
+
+                const { ENC_DATA, ENC_IV, ENC_TAG, updatedAt } = gistJson;
+
+                if (
+                    typeof ENC_DATA !== 'string' || ENC_DATA.length === 0 ||
+                    typeof ENC_IV !== 'string' || ENC_IV.length === 0 ||
+                    typeof ENC_TAG !== 'string' || ENC_TAG.length === 0
+                ) {
+                    throw new Error("Gistデータの必須フィールド（ENC_DATA / ENC_IV / ENC_TAG）が不足または不正です。");
+                }
+
+                // 4. Tunnel URL の復号（認証成功前に外部アクセスしない）
+                let realUrl = "";
+                try {
+                    realUrl = await decryptAesGcm(ENC_DATA, ENC_IV, ENC_TAG, cryptoKey);
+                } catch (err) {
+                    if (err.message && err.message.startsWith("INVALID_")) {
+                        throw new Error("Gist暗号データのHex形式または長さが不正です。");
+                    }
+                    throw new Error(authFailedMsg);
+                }
+
+                if (!isValidHttpsUrl(realUrl)) {
+                    throw new Error("復号されたTunnel URLの形式が不正です。");
+                }
+
+                // 認証・復号・URL検証がすべて完了してから表示・接続確認を行う
+                if (updatedAt) {
+                    document.getElementById('update-time').innerText = "更新: " + updatedAt + " (JST)";
+                }
+
+                const imgTester = new Image();
+                let isHandled = false;
+
+                const timer = setTimeout(() => {
+                    if (!isHandled) {
+                        isHandled = true;
+                        btn.disabled = false;
+                        setStatus("offline", "● OFFLINE");
+                        errorMsg.innerText = "エラー: サーバーが応答しません";
+                        errorMsg.classList.remove('hidden');
+                    }
+                }, 3000);
+
+                imgTester.onload = async () => {
+                    if (isHandled) return;
+                    isHandled = true;
+                    clearTimeout(timer);
+                    btn.disabled = false;
+
+                    try {
+                        const baseUrl = realUrl.replace(/\/+$/, '');
+                        const consumeUrl = await buildConsumeUrl(baseUrl, pass);
+
+                        activeBaseUrl = baseUrl;
+                        activePasscode = pass;
+
+                        setStatus("online", "● ONLINE");
+                        document.getElementById('login-form').classList.add('hidden');
+                        renderAccessTarget(consumeUrl);
+                        document.getElementById('content').classList.remove('hidden');
+                    } catch (tokenErr) {
+                        setStatus("offline", "● OFFLINE");
+                        errorMsg.innerText = tokenErr.message || "引き継ぎURLの生成に失敗しました";
+                        errorMsg.classList.remove('hidden');
+                    }
+                };
+
+                imgTester.onerror = () => {
+                    if (isHandled) return;
+                    isHandled = true;
+                    clearTimeout(timer);
+                    btn.disabled = false;
+
+                    setStatus("offline", "● OFFLINE");
+                    errorMsg.innerText = "エラー: サーバーにアクセスできませんでした";
+                    errorMsg.classList.remove('hidden');
+                };
+
+                const baseUrl = realUrl.replace(/\/+$/, '');
+                imgTester.src = baseUrl + "/static/favicon.ico?_=" + Date.now();
+
+            } catch (e) {
+                btn.disabled = false;
+                errorMsg.innerText = e.message || authFailedMsg;
+                errorMsg.classList.remove('hidden');
+            }
+        }
+    </script>
 </body>
 
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
